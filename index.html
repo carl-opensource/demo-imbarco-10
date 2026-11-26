@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Imbarco 10 · Ristorante di pesce a Milano (demo)</title>
+<meta name="description" content="Proposta di restyling del sito del Ristorante Imbarco 10, Milano. Demo non ufficiale realizzata da CarlHost.">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B2E; --navy-2:#10253D; --navy-3:#163150;
+  --paper:#F2EFE9; --paper-2:#E8E3DA; --white:#FFFDF9;
+  --coral:#FF6B4A; --coral-2:#E85434;
+  --fg:#F2EFE9; --fg-2:rgb(242 239 233/.72); --fg-3:rgb(242 239 233/.48);
+  --ink:#0B1B2E; --ink-2:rgb(11 27 46/.72); --ink-3:rgb(11 27 46/.5);
+  --line:rgb(242 239 233/.14); --line-d:rgb(11 27 46/.14);
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--navy)}
+body{font:400 17px/1.65 "Inter Tight",system-ui,sans-serif;color:var(--fg-2);background:var(--navy);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1260px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;color:var(--fg);letter-spacing:-.02em;line-height:1;text-wrap:balance}
+.h2{font-size:clamp(44px,6vw,88px)}
+.h2 em{font-style:italic;color:var(--coral)}
+.mono{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--coral);margin-bottom:22px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.sub{font-size:clamp(17px,1.5vw,19.5px)}
+
+.demo-bar{position:relative;z-index:60;background:#050E19;color:rgb(242 239 233/.65);font-size:13px;text-align:center;padding:9px 16px;line-height:1.4}
+.demo-bar b{color:var(--fg);font-weight:600}.demo-bar a{color:var(--coral);font-weight:600}
+@media (max-width:600px){.demo-bar{font-size:12px;padding:7px 12px}.demo-bar .x{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:999px;font:600 15px/1 "Inter Tight",sans-serif;white-space:nowrap;transition:background-color .16s var(--ease),color .16s,box-shadow .16s;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 14px 30px -14px rgb(255 107 74/.8)}
+.btn-coral:hover{background:var(--coral-2)}
+.btn-line{box-shadow:inset 0 0 0 1px rgb(242 239 233/.4);color:var(--fg)}
+.btn-line:hover{background:rgb(242 239 233/.08);box-shadow:inset 0 0 0 1px var(--fg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:50px;left:50%;translate:-50% 0;z-index:50;width:min(1200px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgb(16 37 61/.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -24px rgb(0 0 0/.7);transition:top .3s var(--ease)}
+.nav.stuck{top:12px}
+.brand{display:flex;align-items:baseline;gap:8px;color:var(--fg)}
+.brand b{font-family:"Instrument Serif";font-weight:400;font-size:26px;letter-spacing:-.01em}
+.brand span{font:500 11px "JetBrains Mono";color:var(--coral);padding:3px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px rgb(255 107 74/.5)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--fg-2);transition:color .16s,background-color .16s}
+.nav-links a:hover{color:var(--fg);background:rgb(242 239 233/.06)}
+.nav .btn{padding:12px 18px;font-size:14px}
+@media (max-width:960px){.nav-links,.nav .btn-line{display:none}}
+@media (max-width:600px){.nav{top:46px}.nav.stuck{top:10px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:150px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-10%;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgb(255 107 74/.14),transparent 65%);pointer-events:none}
+.waves{position:absolute;left:0;right:0;bottom:0;height:220px;opacity:.25;pointer-events:none}
+.waves path{fill:none;stroke:var(--fg-3);stroke-width:1}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.coords{display:flex;gap:16px;flex-wrap:wrap;color:var(--fg-3);margin-bottom:26px}
+.coords b{color:var(--coral);font-weight:500}
+.hero h1{font-size:clamp(60px,8.6vw,132px);line-height:.92;letter-spacing:-.035em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .sub{max-width:480px;margin:28px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ph{position:relative;aspect-ratio:4/5;max-height:640px;justify-self:end;width:100%}
+.hero-ph .main{position:absolute;inset:0;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 50px 90px -40px rgb(0 0 0/.9),0 0 0 1px var(--line)}
+.hero-ph .main img{width:100%;height:100%;object-fit:cover}
+.hero-ph .stamp{position:absolute;left:-30px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 24px 40px -16px rgb(255 107 74/.7);rotate:-10deg}
+.hero-ph .stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.hero-ph .stamp b{font-family:"Instrument Serif";font-weight:400;font-size:46px;line-height:.9}
+.hero-ph .stamp small{display:block;font:500 10px "JetBrains Mono";letter-spacing:.12em}
+@keyframes spin{to{rotate:360deg}}
+.hero-ph .tag{position:absolute;right:-12px;top:70px;padding:12px 16px;border-radius:14px;background:rgb(16 37 61/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font-size:14px}
+.hero-ph .tag small{display:block;color:var(--fg-3);font:500 10.5px "JetBrains Mono";letter-spacing:.08em}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-ph{max-width:440px;justify-self:center}.hero{padding:130px 0 60px}.hero-ph .stamp{left:-10px;width:120px;height:120px}.hero-ph .stamp b{font-size:36px}.hero-ph .tag{right:-4px}}
+
+/* ticker */
+.tick{background:var(--coral);color:#fff;padding:18px 0;overflow:hidden}
+.tick-track{display:flex;gap:34px;width:max-content;animation:mq 40s linear infinite;align-items:center}
+.tick-track span{font-family:"Instrument Serif";font-style:italic;font-size:clamp(24px,2.6vw,36px);white-space:nowrap}
+.tick-track i{font:500 13px "JetBrains Mono"}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.pad{padding:clamp(100px,12vw,170px) 0}
+
+/* paper section */
+.paper{background:var(--paper);color:var(--ink-2)}
+.paper h2,.paper h3{color:var(--ink)}
+.statement{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.fill-text{font-family:"Instrument Serif";font-size:clamp(34px,4.4vw,62px);line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
+.fill-text .line{background:linear-gradient(to right,var(--ink) 50%,rgb(11 27 46/.16) 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.05em}
+.fill-text em{font-style:italic}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line-d)}
+.pillars div{padding:28px 26px 0 0}
+.pillars .mono{color:var(--coral-2)}
+.pillars h3{font-size:32px;margin:10px 0 8px}
+.pillars p{font-size:15.5px}
+@media (max-width:860px){.statement{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.pillars div{padding:24px 0;border-bottom:1px solid var(--line-d)}}
+
+/* bento dishes */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:280px;gap:14px}
+.tile{position:relative;overflow:hidden;border-radius:22px;background:var(--navy-2);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1.1s var(--ease)}
+.tile:hover img{scale:1.05}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgb(11 27 46/.85))}
+.tile .t{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
+.tile .mono{color:var(--coral)}
+.tile h3{color:#fff;font-size:34px;margin-top:6px}
+.t1{grid-column:span 7;grid-row:span 2}.t2{grid-column:span 5}.t3{grid-column:span 5}.t4{grid-column:span 4}.t5{grid-column:span 4}.t6{grid-column:span 4}
+.tile.txt{background:var(--coral);display:flex;flex-direction:column;justify-content:space-between;padding:26px;color:#fff}
+.tile.txt::after{display:none}
+.tile.txt h3{font-size:40px;color:#fff}
+.tile.txt p{color:rgb(255 255 255/.88);font-size:15.5px}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.t1{grid-column:span 2;grid-row:span 1}.t2,.t3,.t4,.t5,.t6{grid-column:span 1}.tile h3{font-size:26px}.tile.txt h3{font-size:30px}}
+@media (max-width:520px){.bento{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}}
+
+/* cellar */
+.cellar{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.cellar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cellar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(11 27 46/.92) 30%,rgb(11 27 46/.3))}
+.cellar .t{position:relative;z-index:1;max-width:560px}
+.cellar p{margin:22px 0 30px}
+
+/* events */
+.events{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.ev-ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.ev-ph img:nth-child(2){margin-top:60px}
+.ev-list{list-style:none;margin:26px 0 32px;display:grid;gap:10px}
+.ev-list li{display:flex;align-items:center;gap:12px;color:var(--fg);font-size:16.5px}
+.ev-list li::before{content:"";width:22px;height:1px;background:var(--coral)}
+@media (max-width:900px){.events{grid-template-columns:1fr}}
+
+/* boarding pass */
+.board-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
+.pass{display:grid;grid-template-columns:1fr 210px;border-radius:24px;background:var(--white);color:var(--ink);box-shadow:0 50px 90px -40px rgb(0 0 0/.9);overflow:hidden;position:relative}
+.pass .main{padding:28px 30px}
+.pass .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px dashed var(--line-d);margin-bottom:20px}
+.pass .top b{font-family:"Instrument Serif";font-size:30px;font-weight:400}
+.pass .top span{color:var(--coral-2)}
+.route{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.route b{font-family:"Instrument Serif";font-weight:400;font-size:44px;line-height:1}
+.route small{display:block;color:var(--ink-3)}
+.route .line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 6px,transparent 6px 12px);position:relative}
+.route .line svg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:26px;height:26px;color:var(--coral);background:var(--white);padding:2px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fields label{display:flex;flex-direction:column;gap:6px}
+.fields label span{color:var(--ink-3)}
+.fields input,.fields select{font:500 16px "Inter Tight";color:var(--ink);background:var(--paper);border:0;border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line-d);width:100%}
+.fields .full{grid-column:span 2}
+.pass .stub{background:var(--navy);color:var(--fg);padding:28px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.pass .stub::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;border-left:2px dashed rgb(242 239 233/.25)}
+.pass .stub .mono{color:var(--fg-3)}
+.pass .stub b{display:block;font-family:"Instrument Serif";font-weight:400;font-size:34px;color:var(--fg);line-height:1;margin:4px 0 14px}
+.barcode{height:56px;background:repeating-linear-gradient(90deg,var(--fg) 0 2px,transparent 2px 4px,var(--fg) 4px 7px,transparent 7px 9px,var(--fg) 9px 10px,transparent 10px 14px);opacity:.85;border-radius:2px}
+.pass .send{margin-top:20px;width:100%}
+.pass::before,.pass::after{content:"";position:absolute;right:198px;width:24px;height:24px;border-radius:50%;background:var(--navy)}
+.pass::before{top:-12px}.pass::after{bottom:-12px}
+.note{margin-top:14px;color:var(--fg-3);font-size:14px}
+@media (max-width:900px){.board-wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.pass{grid-template-columns:1fr}.pass .stub{flex-direction:row;align-items:center;gap:16px}.pass .stub::before{display:none}.pass::before,.pass::after{display:none}.barcode{flex:1;height:40px}.fields{grid-template-columns:1fr}.fields .full{grid-column:auto}.route b{font-size:34px}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq details{border-bottom:1px solid var(--line-d)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;font-family:"Instrument Serif";font-size:28px;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-d);font-style:normal;font-family:"Inter Tight";font-size:18px;transition:rotate .3s var(--ease),background-color .3s,color .3s}
+.faq details[open] summary i{rotate:45deg;background:var(--coral);color:#fff;box-shadow:none}
+.faq details p{padding:0 0 24px;max-width:620px}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:30px}}
+
+/* final */
+.final{position:relative;text-align:center;padding:clamp(110px,14vw,200px) 20px;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;bottom:-60%;width:1100px;height:800px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgb(255 107 74/.35),transparent 65%)}
+.final>*{position:relative}
+.final h2{font-size:clamp(56px,9vw,140px);line-height:.9}
+.final h2 em{font-style:italic;color:var(--coral)}
+.final p{max-width:520px;margin:22px auto 34px}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:56px 0 34px;font-size:14.5px;color:var(--fg-3)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.foot h4{color:var(--coral);margin-bottom:12px}
+.foot a:hover{color:var(--fg)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
+.legal a{color:var(--coral)}
+.wordmark{font-family:"Instrument Serif";font-size:clamp(80px,20vw,300px);line-height:.85;letter-spacing:-.04em;text-align:center;margin-top:40px;color:rgb(242 239 233/.06);white-space:nowrap;user-select:none}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(#22B86A,#159452);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 14px 30px -8px rgb(29 170 97/.6);opacity:0;pointer-events:none;transition:opacity .3s,filter .16s}
+.fab.on{opacity:1;pointer-events:auto}.fab:hover{filter:brightness(1.08)}
+.fab svg{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path fill="currentColor" d="M2 12s3.5-5 9-5c4.2 0 7.3 2.4 8.6 3.6L22 8.5v7l-2.4-2.1C18.3 14.6 15.2 17 11 17c-5.5 0-9-5-9-5zm6-.8a1 1 0 1 0 0 1.6 1 1 0 0 0 0-1.6z"/></symbol>
+</svg>
+
+<div class="demo-bar"><b>Demo di restyling</b> · proposta non ufficiale per Imbarco 10, realizzata da <a href="https://carlhost.com">CarlHost</a><span class="x">. Testi e foto presi dal sito attuale</span>.</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><b>Imbarco</b><span>10</span></a>
+  <div class="nav-links"><a href="#cucina">Cucina</a><a href="#piatti">Piatti</a><a href="#cantina">Cantina</a><a href="#eventi">Eventi</a><a href="#imbarco">Prenota</a></div>
+  <div style="display:flex;gap:8px"><a class="btn btn-line" href="tel:+390229014556"><svg><use href="#i-phone"/></svg>02 2901 4556</a><a class="btn btn-coral" href="#imbarco">Prenota</a></div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <svg class="waves" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C120 90 240 150 360 120S600 90 720 120 960 150 1080 120 1320 90 1440 120"/><path d="M0 150C120 120 240 180 360 150S600 120 720 150 960 180 1080 150 1320 120 1440 150"/><path d="M0 180C120 150 240 210 360 180S600 150 720 180 960 210 1080 180 1320 150 1440 180"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="coords mono" data-fade><span><b>●</b> Via Marco Polo 10</span><span>Milano</span><span>Pesce fresco ogni giorno</span></p>
+      <h1><span class="l">Profumi e sapori</span> <span class="l">di <em>mare.</em></span> <span class="l">A Milano.</span></h1>
+      <p class="sub" data-fade>Il miglior pesce, sempre fresco, lavorato e preparato al momento. Cucina mediterranea con escursioni pugliesi, rivisitata in chiave contemporanea.</p>
+      <div class="cta" data-fade>
+        <a class="btn btn-coral" href="#imbarco">Prenota il tuo tavolo</a>
+        <a class="btn btn-line" href="#piatti">Scopri la cucina</a>
+      </div>
+    </div>
+    <div class="hero-ph" aria-hidden="true">
+      <div class="main"><img src="img/crudite.jpg" alt=""></div>
+      <div class="stamp"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text font-family="JetBrains Mono" font-size="10" letter-spacing="3" fill="#fff"><textPath href="#c">CRUDITÉ DI MARE · PESCE FRESCO · </textPath></text></svg><span><small>GATE</small><b>10</b></span></div>
+      <div class="tag"><small>OGGI IN CARTA</small>Crudité di mare</div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="tick-track" id="tick"><span>Crudité di mare</span><i>●</i><span>Pesce fresco</span><i>●</i><span>Cucina mediterranea</span><i>●</i><span>Escursioni pugliesi</span><i>●</i><span>Cantina di vini</span><i>●</i><span>Eventi privati</span><i>●</i></div></div>
+
+<section class="paper pad" id="cucina">
+  <div class="wrap">
+    <div class="statement">
+      <div data-reveal><p class="kick mono"><i></i>La nostra idea di cucina</p><h2 class="h2">Tradizione <em>e audacia.</em></h2></div>
+      <p class="fill-text">Qualità e freschezza in una perfetta alchimia di eleganza e buon gusto. Verdure e frutta solo di stagione, il pesce lavorato <em>rigorosamente al momento</em>, a mano e con il cuore.</p>
+    </div>
+    <div class="pillars" data-reveal>
+      <div><span class="mono">01 · Freschezza</span><h3>Il miglior pesce</h3><p>Sempre fresco, lavorato, trasformato e preparato al momento.</p></div>
+      <div><span class="mono">02 · Mediterraneo</span><h3>Escursioni pugliesi</h3><p>Cucina mediterranea con incursioni nella tradizione regionale pugliese.</p></div>
+      <div><span class="mono">03 · Ascolto</span><h3>Su misura per te</h3><p>Dai palati tradizionali a quelli più sofisticati, con una spiccata propensione all'ascolto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="piatti">
+  <div class="wrap">
+    <div data-reveal style="max-width:760px;margin-bottom:56px"><p class="kick mono"><i></i>Dalla cucina</p><h2 class="h2">Il mare, <em>in tavola.</em></h2></div>
+    <div class="bento" data-reveal>
+      <div class="tile t1"><img src="img/crudite.jpg" alt="Crudité di mare" loading="lazy"><div class="t"><span class="mono">Specialità</span><h3>Crudité di mare</h3></div></div>
+      <div class="tile t2"><img src="img/piatto1.jpg" alt="Un piatto di pesce" loading="lazy"><div class="t"><span class="mono">Alla carta</span><h3>Piatti di mare</h3></div></div>
+      <div class="tile t3 txt"><span class="mono" style="color:#fff">Menù alla carta</span><div><h3>Pensato per ogni palato</h3><p>Il ricco menù alla carta cambia con le stagioni e il pescato.</p></div></div>
+      <div class="tile t4"><img src="img/piatto2.jpg" alt="Calamari su crema" loading="lazy"><div class="t"><span class="mono">Contemporaneo</span><h3>Creatività</h3></div></div>
+      <div class="tile t5"><img src="img/tavolo.jpg" alt="Un tavolo apparecchiato" loading="lazy"><div class="t"><span class="mono">La sala</span><h3>Eleganza</h3></div></div>
+      <div class="tile t6"><img src="img/sala.jpg" alt="La sala di Imbarco 10" loading="lazy"><div class="t"><span class="mono">Atmosfera</span><h3>Raffinata</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cellar" id="cantina">
+  <img src="img/cantina-wide.jpg" alt="La parete dei vini" loading="lazy">
+  <div class="wrap"><div class="t" data-reveal>
+    <p class="kick mono"><i></i>La cantina</p>
+    <h2 class="h2">Il vino giusto <em>per ogni piatto.</em></h2>
+    <p class="sub">Una parete di etichette selezionate per accompagnare il pesce, conservate alla temperatura perfetta.</p>
+    <a class="btn btn-line" href="#imbarco">Prenota una cena</a>
+  </div></div>
+</section>
+
+<section class="pad" id="eventi">
+  <div class="wrap events">
+    <div class="ev-ph" data-reveal><img src="img/sala3.jpg" alt="La sala per eventi" loading="lazy"><img src="img/bar.jpg" alt="Il bancone" loading="lazy"></div>
+    <div data-reveal>
+      <p class="kick mono"><i></i>Eventi</p>
+      <h2 class="h2">Una location elegante <em>per i tuoi eventi.</em></h2>
+      <p class="sub" style="margin-top:20px">Una proposta di ristorazione d'eccellenza per eventi privati e aziendali, eleganti ed esclusivi.</p>
+      <ul class="ev-list"><li>Ricorrenze e anniversari</li><li>Cene aziendali</li><li>Eventi privati su misura</li></ul>
+      <a class="btn btn-coral wa-link" href="#"><svg><use href="#i-wa"/></svg>Organizza un evento</a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="imbarco" style="padding-top:0">
+  <div class="wrap board-wrap">
+    <div data-reveal>
+      <p class="kick mono"><i></i>Prenota</p>
+      <h2 class="h2">La tua carta <em>d'imbarco.</em></h2>
+      <p class="sub" style="margin-top:20px">Compila e inviala su WhatsApp: ti confermiamo il tavolo. Per più di 6 persone o esigenze particolari, scrivici direttamente.</p>
+      <p class="note">Le prenotazioni sono modificabili fino a 12 ore prima.</p>
+    </div>
+    <form class="pass" id="pass" data-reveal>
+      <div class="main">
+        <div class="top"><b>Imbarco 10</b><span class="mono">Carta d'imbarco</span></div>
+        <div class="route"><div><small class="mono">Da</small><b>Tu</b></div><span class="line"><svg><use href="#i-fish"/></svg></span><div style="text-align:right"><small class="mono">A</small><b>Gate 10</b></div></div>
+        <div class="fields">
+          <label class="full"><span class="mono">Nome passeggero</span><input id="f-name" required placeholder="Mario Rossi" autocomplete="name"></label>
+          <label><span class="mono">Data</span><input id="f-date" type="date" required></label>
+          <label><span class="mono">Ora</span><select id="f-time"><option>12:30</option><option>13:00</option><option>13:30</option><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+          <label><span class="mono">Persone</span><select id="f-pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>più di 6</option></select></label>
+          <label><span class="mono">Occasione</span><select id="f-occ"><option>Cena</option><option>Pranzo</option><option>Anniversario</option><option>Lavoro</option></select></label>
+        </div>
+      </div>
+      <div class="stub">
+        <div><span class="mono">Posti</span><b id="s-pax">2</b><span class="mono">Ore</span><b id="s-time">20:00</b></div>
+        <div class="barcode" aria-hidden="true"></div>
+        <button class="btn btn-coral send" type="submit"><svg><use href="#i-wa"/></svg>Invia</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="paper pad">
+  <div class="wrap faq-grid">
+    <div data-reveal><p class="kick mono"><i></i>Domande frequenti</p><h2 class="h2">Prima <em>dell'imbarco.</em></h2></div>
+    <div class="faq" data-reveal>
+      <details open><summary>Come posso prenotare?<i>+</i></summary><p>Con la carta d'imbarco qui sopra, su WhatsApp, oppure al telefono allo 02 2901 4556. Per più di 6 persone o esigenze specifiche chiama il 329 887 9850 o scrivi a imbarco10@libero.it.</p></details>
+      <details><summary>Posso modificare o cancellare?<i>+</i></summary><p>Le prenotazioni sono modificabili fino a 12 ore prima. Dopo, ti chiediamo di chiamarci allo 02 2901 4556.</p></details>
+      <details><summary>Serve una garanzia?<i>+</i></summary><p>Per alcune date potrebbe essere richiesta una carta di credito a garanzia, senza addebito. Riceverai un riepilogo della prenotazione.</p></details>
+      <details><summary>Organizzate eventi?<i>+</i></summary><p>Sì: eventi privati e aziendali, ricorrenze e anniversari, con una proposta su misura.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <p class="kick mono" style="justify-content:center"><i></i>Ultima chiamata</p>
+  <h2 data-reveal>Si parte <em>stasera?</em></h2>
+  <p class="sub">Il tuo tavolo ti aspetta in Via Marco Polo 10.</p>
+  <div class="cta"><a class="btn btn-coral" href="#imbarco">Prenota il tuo tavolo</a><a class="btn btn-line" href="tel:+390229014556"><svg><use href="#i-phone"/></svg>02 2901 4556</a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><p class="brand" style="margin-bottom:12px"><b>Imbarco</b><span>10</span></p><p>Ristorante di pesce a Milano.</p></div>
+      <div><h4 class="mono">Dove</h4><p>Via Marco Polo 10<br>20124 Milano (MI)</p></div>
+      <div><h4 class="mono">Contatti</h4><p><a href="tel:+390229014556">02 2901 4556</a><br><a class="wa-link" href="#">WhatsApp 329 887 9850</a><br><a href="mailto:imbarco10@libero.it">imbarco10@libero.it</a></p></div>
+    </div>
+    <div class="legal"><span>Milanfood S.r.l. · Via Marco Polo 10, Milano · P.IVA 10922530968</span><span>Demo di restyling non ufficiale, realizzata da <a href="https://carlhost.com">CarlHost</a></span></div>
+    <div class="wordmark" aria-hidden="true">Imbarco 10</div>
+  </div>
+</footer>
+
+<a class="fab wa-link" id="fab" href="#" aria-label="Scrivi su WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const WA = "393298879850";
+const wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Buongiorno, vorrei prenotare un tavolo da Imbarco 10.");
+document.querySelectorAll(".wa-link").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
+const tk = document.getElementById("tick"); tk.innerHTML += tk.innerHTML;
+const nav = document.getElementById("nav"), fab = document.getElementById("fab");
+const onScroll = () => { nav.classList.toggle("stuck", scrollY > 30); fab.classList.toggle("on", scrollY > innerHeight * .8); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// Boarding pass: live stub + send to WhatsApp
+const $ = id => document.getElementById(id);
+const d = new Date(); $("f-date").value = d.toISOString().slice(0, 10); $("f-date").min = $("f-date").value;
+const sync = () => { $("s-pax").textContent = $("f-pax").value === "più di 6" ? "6+" : $("f-pax").value; $("s-time").textContent = $("f-time").value; };
+["f-pax", "f-time"].forEach(id => $(id).addEventListener("change", sync)); sync();
+$("pass").addEventListener("submit", e => {
+  e.preventDefault();
+  const date = new Date($("f-date").value + "T12:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  const msg = `Buongiorno, vorrei prenotare da Imbarco 10.\nNome: ${$("f-name").value}\nData: ${date}\nOra: ${$("f-time").value}\nPersone: ${$("f-pax").value}\nOccasione: ${$("f-occ").value}`;
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.fonts.ready.then(() => {
+    gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width:769px)" }, ctx => {
+      const { motion, desktop } = ctx.conditions;
+      if (!motion) { document.querySelectorAll(".fill-text").forEach(e => e.style.color = "var(--ink)"); return; }
+      if (desktop && window.Lenis) {
+        const lenis = new Lenis({ lerp: .1, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); } }));
+      }
+      gsap.from(".hero h1 .l", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .1, delay: .1 });
+      gsap.from(".hero [data-fade]", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: .08, delay: .35 });
+      gsap.from(".hero-ph .main", { y: 70, opacity: 0, duration: 1.4, ease: "power3.out", delay: .3 });
+      gsap.from(".hero-ph .stamp, .hero-ph .tag", { scale: .7, opacity: 0, duration: 1, ease: "back.out(1.5)", stagger: .15, delay: 1 });
+      gsap.to(".hero-ph .main img", { yPercent: 10, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.utils.toArray("[data-reveal]").forEach(g => gsap.from(g.children.length > 1 ? g.children : g, { y: 40, opacity: 0, duration: 1, ease: "power3.out", stagger: .07, scrollTrigger: { trigger: g, start: "top 85%" } }));
+      gsap.utils.toArray(".fill-text").forEach(el => SplitText.create(el, { type: "lines", linesClass: "line", autoSplit: true, onSplit: self => {
+        const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: .5 } });
+        self.lines.forEach(l => tl.to(l, { backgroundPosition: "0% 0", duration: 1 })); return tl; } }));
+      gsap.to(".cellar img", { yPercent: 8, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".cellar", start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.from(".pass", { rotate: -4, y: 60, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".pass", start: "top 85%" } });
+    });
+  });
+}
+</script>
+</body>
+</html>
